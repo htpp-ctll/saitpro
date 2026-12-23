@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a12" />
+  <title>WebSale KZ — Сайт сату және әзірлеу | 15 000 ₸-ден</title>
+  <meta name="description" content="Заманауи сайттар: landing, корпоративтік сайт, интернет-дүкен, SEO, WhatsApp интеграция. Бағасы 15 000 ₸-ден бастап. WhatsApp: 8 705 460 47 44" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg2: #0b1020;
+      --card: rgba(255, 255, 255, 0.06);
+      --card2: rgba(255, 255, 255, 0.09);
+      --stroke: rgba(255, 255, 255, 0.12);
+      --text: #eaf2ff;
+      --muted: #9fb0c8;
+      --accent: #6ee7ff;
+      --accent2: #a78bfa;
+      --lime: #b6ff6b;
+      --pink: #ff7ad9;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(110, 231, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.18), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(182, 255, 107, 0.10), transparent 35%),
+        linear-gradient(180deg, #070a12 0%, #080d19 55%, #070a12 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 85%);
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 10, 18, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 20px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #061018;
+      font-weight: 900;
+      box-shadow: 0 0 30px rgba(110, 231, 255, 0.35);
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav a { transition: .2s ease; }
+    .nav a:hover { color: var(--text); }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--lime), #7dffb2);
+      color: #07120a;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(182, 255, 107, 0.25);
+      transition: .2s ease;
+    }
+
+    .header-cta:hover { transform: translateY(-2px); }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 84px 0 54px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 231, 255, 0.28);
+      background: rgba(110, 231, 255, 0.08);
+      color: #c9f7ff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 16px var(--lime);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: .65; }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 5.2vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, var(--accent) 45%, var(--accent2) 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 20px 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: .22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #061018;
+      box-shadow: 0 16px 40px rgba(110, 231, 255, 0.22);
+    }
+
+    .btn-primary:hover { transform: translateY(-3px); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.05);
+      border-color: var(--stroke);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366, #14b85a);
+      color: #04120a;
+      box-shadow: 0 16px 40px rgba(37, 211, 102, 0.22);
+    }
+
+    .btn-wa:hover { transform: translateY(-3px); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+      min-height: 470px;
+      display: grid;
+      place-items: center;
+    }
+
+    .glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110, 231, 255, 0.28), transparent 65%);
+      filter: blur(10px);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .browser {
+      position: relative;
+      width: min(100%, 500px);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(18, 25, 44, 0.96), rgba(10, 15, 28, 0.96));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: rotate(-2deg);
+    }
+
+    .browser-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff6b6b;
+    }
+    .browser-dot:nth-child(2) { background: #ffd166; }
+    .browser-dot:nth-child(3) { background: #6ee7a8; }
+
+    .browser-url {
+      margin-left: 8px;
+      flex: 1;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      color: #8fa3bf;
+      font-size: 11px;
+    }
+
+    .browser-body {
+      padding: 22px;
+    }
+
+    .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .mock-logo {
+      width: 86px;
+      height: 12px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .mock-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mock-links i {
+      width: 34px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.16);
+      display: block;
+    }
+
+    .mock-title {
+      width: 78%;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.92);
+      margin-bottom: 10px;
+    }
+
+    .mock-title.short { width: 52%; }
+
+    .mock-text {
+      width: 88%;
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.14);
+      margin-bottom: 8px;
+    }
+
+    .mock-text.short { width: 62%; }
+
+    .mock-buttons {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 26px;
+    }
+
+    .mock-btn {
+      width: 104px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .mock-btn.secondary {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .mock-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mock-card {
+      height: 92px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px;
+    }
+
+    .mock-card::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(110,231,255,.8), rgba(167,139,250,.8));
+      margin-bottom: 12px;
+    }
+
+    .mock-card::after {
+      content: "";
+      display: block;
+      width: 80%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 12px 0 rgba(255,255,255,0.10);
+    }
+
+    .float-card {
+      position: absolute;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(12, 18, 34, 0.88);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 700;
+      animation: float 5.5s ease-in-out infinite;
+    }
+
+    .float-card small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .float-1 { top: 34px; right: 0; animation-delay: -1s; }
+    .float-2 { bottom: 38px; left: 0; animation-delay: -2.5s; }
+    .float-3 { bottom: 120px; right: 10px; animation-delay: -3.5s; }
+
+    /* TICKER */
+    .ticker {
+      margin: 26px 0 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 34px;
+      width: max-content;
+      padding: 14px 0;
+      animation: ticker 28s linear infinite;
+      color: #b8c7dd;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .ticker-track span { white-space: nowrap; }
+    .ticker-track span::before {
+      content: "✦";
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    section { padding: 82px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 470px;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.035));
+      border: 1px solid var(--stroke);
+      transition: .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110,231,255,.16), transparent 65%);
+      opacity: 0;
+      transition: .3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(110, 231, 255, 0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,.28);
+    }
+
+    .service-card:hover::after { opacity: 1; }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: rgba(110, 231, 255, 0.10);
+      border: 1px solid rgba(110, 231, 255, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .service-card p strong { color: var(--text); }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      padding: 26px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--stroke);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      background:
+        linear-gradient(180deg, rgba(110,231,255,.12), rgba(167,139,250,.07)),
+        rgba(255,255,255,0.045);
+      border-color: rgba(110, 231, 255, 0.45);
+      box-shadow: 0 24px 70px rgba(110, 231, 255, 0.10);
+      transform: translateY(-8px);
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #07120a;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .price-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .price-card .desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      min-height: 42px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 20px 0 18px;
+    }
+
+    .price strong {
+      font-size: 38px;
+      letter-spacing: -0.05em;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 10px;
+      color: #c9d6e8;
+      font-size: 14px;
+    }
+
+    .features li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--lime);
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .price-card .btn { margin-top: auto; width: 100%; }
+
+    .pricing-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* WORKS */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .work-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.04);
+      transition: .25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .work-thumb {
+      height: 190px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .work-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 28px);
+      opacity: .7;
+    }
+
+    .work-thumb.a { background: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #a855f7); }
+    .work-thumb.b { background: linear-gradient(135deg, #10b981, #0ea5e9 55%, #6366f1); }
+    .work-thumb.c { background: linear-gradient(135deg, #f97316, #ec4899 55%, #8b5cf6); }
+
+    .work-mock {
+      position: relative;
+      width: 78%;
+      height: 68%;
+      border-radius: 14px;
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      padding: 14px;
+    }
+
+    .work-mock::before {
+      content: "";
+      display: block;
+      width: 42%;
+      height: 12px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.9);
+      margin-bottom: 10px;
+    }
+
+    .work-mock::after {
+      content: "";
+      display: block;
+      width: 76%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.25);
+      box-shadow: 0 14px 0 rgba(255,255,255,.16), 0 28px 0 rgba(255,255,255,.12);
+    }
+
+    .work-body { padding: 18px; }
+
+    .work-body h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .work-body p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: #c7d5e8;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* PROCESS */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--stroke);
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #061018;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* TESTIMONIALS */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--stroke);
+    }
+
+    .stars { color: #ffd166; letter-spacing: 2px; margin-bottom: 12px; }
+
+    .review p {
+      margin: 0 0 18px;
+      color: #d6e1f0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #061018;
+      font-weight: 900;
+    }
+
+    .review-author strong { display: block; font-size: 13px; }
+    .review-author span { color: var(--muted); font-size: 12px; }
+
+    /* FAQ */
+    .faq {
+      display: grid;
+      gap: 10px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    details {
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--stroke);
+      padding: 0 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 18px 0;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      padding: 28px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(110,231,255,.16), transparent 35%),
+        rgba(255,255,255,0.045);
+      border: 1px solid var(--stroke);
+    }
+
+    .contact-info h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+      margin: 0 0 22px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 10px;
+      transition: .2s ease;
+    }
+
+    a.contact-line:hover {
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-2px);
+    }
+
+    .contact-line .ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.25);
+    }
+
+    .contact-line small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .contact-line strong { font-size: 14px; }
+
+    .form-card {
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--stroke);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c9d6e8;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(7, 10, 18, 0.55);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      outline: none;
+      transition: .2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(110, 231, 255, 0.6);
+      box-shadow: 0 0 0 4px rgba(110, 231, 255, 0.08);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .form-card .btn { width: 100%; margin-top: 4px; }
+
+    .form-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 34px 0 100px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    /* FLOATING WHATSAPP */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #25d366, #14b85a);
+      color: #04120a;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 16px 40px rgba(37, 211, 102, 0.35);
+      border: 2px solid rgba(255,255,255,0.25);
+      transition: .2s ease;
+    }
+
+    .wa-float:hover { transform: scale(1.08); }
+
+    .wa-float::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.45);
+      animation: waPulse 2s infinite;
+    }
+
+    @keyframes waPulse {
+      0% { transform: scale(.9); opacity: .9; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* REVEAL */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .js .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 420px; order: 2; }
+      .hero { padding-top: 56px; }
+      .services-grid, .pricing-grid, .works-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        position: absolute;
+        top: 68px;
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(10, 15, 28, 0.98);
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow);
+      }
+
+      .nav.open { display: flex; }
+      .menu-btn { display: block; }
+      .header-cta { display: none; }
+
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .services-grid, .pricing-grid, .works-grid, .reviews-grid, .process-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .float-1 { right: 4px; top: 10px; }
+      .float-2 { left: 4px; bottom: 10px; }
+      .float-3 { display: none; }
+      .browser { transform: none; }
+      section { padding: 62px 0; }
+      .hero-visual { min-height: 360px; }
+      .mock-cards { grid-template-columns: repeat(2, 1fr); }
+      .mock-card:last-child { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="WebSale KZ">
+        <span class="logo-mark">W</span>
+        WebSale <span>KZ</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#services">Қызметтер</a>
+        <a href="#pricing">Бағалар</a>
+        <a href="#domain">Домен</a>
+        <a href="#works">Жұмыстар</a>
+        <a href="#process">Процесс</a>
+        <a href="#faq">Сұрақтар</a>
+        <a href="#contact">Байланыс</a>
+      </nav>
+
+      <a class="header-cta" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%A1%D0%B0%D0%B9%D1%82%20%D0%B6%D0%B0%D1%81%D0%B0%D1%82%D1%83%20%D0%B6%D0%B0%D0%B9%D0%BB%D1%8B%20%D0%B0%D0%B9%D1%82%D1%8B%D1%81%D0%B0%D0%BC%20%D0%B4%D0%B5%D0%BF%20%D0%B5%D0%B4%D1%96%D0%BC." target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Мәзірді ашу">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            15 000 ₸-ден бастап • Күрделі жобалар да бар
+          </div>
+
+          <h1>
+            Сайтыңызды <span class="gradient-text">бүгін сатып алыңыз</span> — біз әзірлейміз
+          </h1>
+
+          <p>
+            Заманауи, жылдам және мобильге бейімделген сайттар: landing page,
+            корпоративтік сайт, интернет-дүкен, каталог, SEO және WhatsApp интеграция.
+            Бағасы 15 000 ₸-ден басталады.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-wa" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA.%20%D0%91%D0%B0%D2%93%D0%B0%D1%81%D1%8B%20%D0%BA%D0%B0%D0%BD%D0%B4%D0%B0%D0%B9%3F" target="_blank" rel="noopener">
+              WhatsApp-қа жазу
+            </a>
+            <a class="btn btn-ghost" href="#pricing">Бағаларды көру</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>15 000 ₸</strong>
+              <span>Бастапқы баға</span>
+            </div>
+            <div class="stat">
+              <strong>1–7 күн</strong>
+              <span>Орташа мерзім</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Мобильге бейім</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>WhatsApp байланыс</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glow"></div>
+
+          <div class="browser">
+            <div class="browser-top">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <div class="browser-url">websale.kz</div>
+            </div>
+
+            <div class="browser-body">
+              <div class="mock-nav">
+                <div class="mock-logo"></div>
+                <div class="mock-links"><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="mock-title"></div>
+              <div class="mock-title short"></div>
+              <div class="mock-text"></div>
+              <div class="mock-text short"></div>
+
+              <div class="mock-buttons">
+                <div class="mock-btn"></div>
+                <div class="mock-btn secondary"></div>
+              </div>
+
+              <div class="mock-cards">
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-1">
+            ⚡ Жылдам жүктелу
+            <small>PageSpeed 90+</small>
+          </div>
+
+          <div class="float-card float-2">
+            💬 WhatsApp интеграция
+            <small>Тікелей хабарлама</small>
+          </div>
+
+          <div class="float-card float-3">
+            📱 Мобильді дизайн
+            <small>Барлық экранға бейім</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Landing Page</span>
+        <span>Корпоративтік сайт</span>
+        <span>Интернет-дүкен</span>
+        <span>SEO</span>
+        <span>WhatsApp интеграция</span>
+        <span>Домен және хостинг</span>
+        <span>Техникалық қолдау</span>
+        <span>Landing Page</span>
+        <span>Корпоративтік сайт</span>
+        <span>Интернет-дүкен</span>
+        <span>SEO</span>
+        <span>WhatsApp интеграция</span>
+        <span>Домен және хостинг</span>
+        <span>Техникалық қолдау</span>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Қызметтер</span>
+            <h2>Сайттың қандай түрі керек?</h2>
+          </div>
+          <p>
+            Қарапайым landing-нен бастап күрделі интернет-дүкенге дейін.
+            Әр жобаға жеке дизайн, адаптивтілік және WhatsApp байланысы қосылады.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon">🚀</div>
+            <h3>Landing Page</h3>
+            <p>Бір беттік сатуға бағытталған сайт. Тауар немесе қызметті жарнамалауға өте ыңғайлы.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">🏢</div>
+            <h3>Корпоративтік сайт</h3>
+            <p>Компания туралы толық ақпарат, қызметтер, галерея, байланыс және өтінім формасы.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">🛒</div>
+            <h3>Интернет-дүкен</h3>
+            <p>Тауар каталогы, себет, тапсырыс қабылдау және WhatsApp арқылы жылдам байланыс.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">📈</div>
+            <h3>SEO және жылдамдық</h3>
+            <p>Google-ға бейімдеу, жылдам жүктелу, дұрыс meta-тегтер және мобильді оптимизация.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">💬</div>
+            <h3>WhatsApp интеграция</h3>
+            <p>Клиент батырманы басса, тікелей WhatsApp-қа дайын хабарламамен өтеді.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">🛠️</div>
+            <h3>Техникалық қолдау</h3>
+            <p>Домен, хостинг, SSL, пошта және сайтты орнату бойынша көмек көрсетеміз.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Бағалар</span>
+            <h2>Ашық және түсінікті тарифтер</h2>
+          </div>
+          <p>
+            Негізгі баға — 15 000 ₸. Күрделі жобалар үшін баға жеке есептеледі.
+            Нақты ұсынысты WhatsApp арқылы 5 минутта аласыз.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <h3>Старт</h3>
+            <div class="desc">Жаңа бастаған бизнес немесе жеке қызмет көрсету үшін.</div>
+            <div class="price">
+              <strong>15 000</strong>
+              <span>₸-ден</span>
+            </div>
+            <ul class="features">
+              <li>1 беттік landing</li>
+              <li>Мобильге бейім дизайн</li>
+              <li>WhatsApp батырмасы</li>
+              <li>Байланыс формасы</li>
+              <li>3 күн ішінде дайын</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%22%D0%A1%D1%82%D0%B0%D1%80%D1%82%22%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D1%96%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA." target="_blank" rel="noopener">Таңдау</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <span class="price-tag">Ең танымал</span>
+            <h3>Бизнес</h3>
+            <div class="desc">Компанияға арналған толыққанды сайт.</div>
+            <div class="price">
+              <strong>35 000</strong>
+              <span>₸-ден</span>
+            </div>
+            <ul class="features">
+              <li>5 бетке дейін</li>
+              <li>Жеке дизайн</li>
+              <li>SEO негіздері</li>
+              <li>Өтінім формасы</li>
+              <li>WhatsApp + карта</li>
+              <li>7 күн ішінде дайын</li>
+            </ul>
+            <a class="btn btn-primary" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%22%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%22%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D1%96%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA." target="_blank" rel="noopener">Таңдау</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Премиум</h3>
+            <div class="desc">Интернет-дүкен, каталог немесе күрделі жобалар.</div>
+            <div class="price">
+              <strong>75 000</strong>
+              <span>₸-ден</span>
+            </div>
+            <ul class="features">
+              <li>Көп бетті сайт / дүкен</li>
+              <li>Админ-панель</li>
+              <li>Каталог және себет</li>
+              <li>SEO + аналитика</li>
+              <li>Интеграциялар</li>
+              <li>Жеке мерзім</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%22%D0%9F%D1%80%D0%B5%D0%BC%D0%B8%D1%83%D0%BC%22%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D1%96%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA." target="_blank" rel="noopener">Таңдау</a>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          * Домен және хостинг бағасына бөлек қосылуы мүмкін. Күрделі жобалар жеке бағаланады.
+        </p>
+      </div>
+    </section>
+
+    <!-- DOMAIN & HOSTING -->
+    <section id="domain">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Домен және хостинг</span>
+            <h2>Сайтты интернетке шығару</h2>
+          </div>
+          <p>
+            Сайт дайын болған соң оны домен мен хостингке орнату керек.
+            Біз бәрін өзіміз баптап береміз немесе өзіңізге үйретеміз.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon">🌐</div>
+            <h3>Домен атауы</h3>
+            <p>
+              <strong>.kz</strong> — ~12 000 ₸/жыл<br>
+              <strong>.com</strong> — ~8 000 ₸/жыл<br>
+              <strong>.net</strong> — ~9 000 ₸/жыл<br>
+              <strong>.org</strong> — ~9 000 ₸/жыл
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">☁️</div>
+            <h3>Хостинг</h3>
+            <p>
+              <strong>Тегін:</strong> Netlify, Vercel, GitHub Pages<br>
+              <strong>Ақылы:</strong> ~15 000–30 000 ₸/жыл<br>
+              <strong>VPS:</strong> ~60 000 ₸/жылдан
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">🔒</div>
+            <h3>SSL сертификат</h3>
+            <p>
+              HTTPS үшін қажет. <strong>Let's Encrypt</strong> — тегін.
+              Netlify, Vercel, Cloudflare автоматты береді.
+              Ақылы нұсқа: ~5 000 ₸/жыл.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">⚙️</div>
+            <h3>Баптау қызметі</h3>
+            <p>
+              Доменді хостингке қосу, DNS жазу, SSL орнату, пошта
+              (info@site.kz) баптау — бәрін жасап береміз.
+              <strong>Қосымша: 5 000 ₸</strong>
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">📧</div>
+            <h3>Корпоративтік пошта</h3>
+            <p>
+              info@site.kz түріндегі пошта. Google Workspace (~2 500 ₸/ай)
+              немесе тегін Zoho Mail нұсқасы.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">📊</div>
+            <h3>Google Analytics</h3>
+            <p>
+              Кім кіріп жатқанын, қайдан келгенін, не іздегенін көру.
+              Тегін орнатып, баптап береміз.
+            </p>
+          </article>
+        </div>
+
+        <p class="pricing-note" style="margin-top: 26px;">
+          💡 <strong>Кеңес:</strong> Жаңа бастаған жобаға <strong>Netlify</strong> немесе
+          <strong>Vercel</strong> тегін хостингі жетеді. Тек домен сатып алып,
+          оларға қосу керек. Кейін өскенде ақылы хостингке көшуге болады.
+        </p>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Портфолио</span>
+            <h2>Үлгі жұмыстар</h2>
+          </div>
+          <p>
+            Төмендегілер — сайт түрлерінің үлгісі. Сіздің бизнесіңізге бейімдеп,
+            жаңа дизайн жасап береміз.
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card reveal">
+            <div class="work-thumb a">
+              <div class="work-mock"></div>
+            </div>
+            <div class="work-body">
+              <h3>Сайт сату лендингі</h3>
+              <p>Қызмет көрсетуге арналған сатуға бағытталған бет.</p>
+              <div class="tags">
+                <span class="tag">Landing</span>
+                <span class="tag">WhatsApp</span>
+                <span class="tag">Адаптив</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-thumb b">
+              <div class="work-mock"></div>
+            </div>
+            <div class="work-body">
+              <h3>Клиника сайты</h3>
+              <p>Қызметтер, дәрігерлер, жазылу формасы және карта.</p>
+              <div class="tags">
+                <span class="tag">Корпоративтік</span>
+                <span class="tag">SEO</span>
+                <span class="tag">Форма</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-thumb c">
+              <div class="work-mock"></div>
+            </div>
+            <div class="work-body">
+              <h3>Онлайн дүкен</h3>
+              <p>Тауар каталогы, себет және тапсырыс қабылдау.</p>
+              <div class="tags">
+                <span class="tag">Дүкен</span>
+                <span class="tag">Каталог</span>
+                <span class="tag">Себет</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Процесс</span>
+            <h2>Жұмыс қалай жүреді?</h2>
+          </div>
+          <p>Қарапайым 4 қадам. Сіз тек идеяңызды айтасыз, қалғанын біз жасаймыз.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Хабарласу</h3>
+            <p>WhatsApp арқылы жазасыз. Қандай сайт керек екенін бірге анықтаймыз.</p>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <h3>Жоспар</h3>
+            <p>Құрылым, дизайн бағыты, беттер саны және бағаны келісеміз.</p>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <h3>Әзірлеу</h3>
+            <p>Дизайн жасап, сайтты кодтаймыз. Аралық нұсқаны көрсетеміз.</p>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">4</div>
+            <h3>Тапсыру</h3>
+            <p>Сайтты доменге орнатамыз, тексеріп, сізге тапсырамыз. Қолдау көрсетеміз.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Пікірлер</span>
+            <h2>Клиенттер не дейді?</h2>
+          </div>
+          <p>Нақты жобалардан кейінгі клиент пікірлері.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review reveal">
+            <div class="stars">★★★★★</div>
+            <p>«15 мың теңгеге осындай сайт шығады деп ойламаған едім. 2 күнде дайын болды, WhatsApp-қа бірден жазады. Рахмет!»</p>
+            <div class="review-author">
+              <div class="avatar">А</div>
+              <div>
+                <strong>Айдос</strong>
+                <span>Алматы</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review reveal">
+            <div class="stars">★★★★★</div>
+            <p>«Дүкенім үшін интернет-магазин жасаттым. Дизайн өте әдемі, телефонда да жақсы көрінеді. Тапсырыстар көбейді.»</p>
+            <div class="review-author">
+              <div class="avatar">Г</div>
+              <div>
+                <strong>Гүлнар</strong>
+                <span>Астана</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review reveal">
+            <div class="stars">★★★★★</div>
+            <p>«Жылдам, сапалы, бағасы қолжетімді. Күрделі жоба болды, бәрін түсініп жасады. Енді басқа да жобаларды осыларға беремін.»</p>
+            <div class="review-author">
+              <div class="avatar">Е</div>
+              <div>
+                <strong>Ержан</strong>
+                <span>Шымкент</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+          <div>
+            <span class="eyebrow">Сұрақ-жауап</span>
+            <h2>Жиі қойылатын сұрақтар</h2>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details class="reveal">
+            <summary>Сайт бағасы шынымен 15 000 ₸-ден басталады ма?</summary>
+            <p>Иә. Қарапайым landing page 15 000 ₸-ден басталады. Күрделірек сайттар (корпоративтік, интернет-дүкен, каталог) үшін баға жеке есептеледі — WhatsApp арқылы нақты бағаны айтамыз.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Сайт қанша уақытта дайын болады?</summary>
+            <p>Landing — 1–3 күн. Корпоративтік сайт — 3–7 күн. Интернет-дүкен немесе күрделі жоба — 7–14 күн. Нақты мерзімді жоба басталғанда келісеміз.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Домен және хостинг кіреді ме?</summary>
+            <p>Негізгі бағаға кірмейді. Домен (мысалы, .kz немесе .com) және хостинг жылына шамамен 10 000–25 000 ₸ тұрады. Қаласаңыз, біз өзіміз сатып алып, баптап береміз.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Сайтты өзім өзгерте аламын ба?</summary>
+            <p>Иә. Қарапайым өзгерістерді (мәтін, сурет, баға) өзіңіз жасай алатындай етіп үйретеміз. Күрделірек жобаларда админ-панель қосамыз.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Төлем қалай жүргізіледі?</summary>
+            <p>50% алдын ала, 50% сайт дайын болғанда. Kaspi, банк аударымы немесе қолма-қол — өзіңізге ыңғайлысын таңдайсыз.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>Сайт жасалғаннан кейін қолдау бар ма?</summary>
+            <p>Иә. 14 күн тегін техникалық қолдау кіреді. Одан кейін ай сайынғы қолдау қызметін ұсынамыз (міндетті емес).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Байланыс</span>
+            <h2>Жобаңызды бастайық</h2>
+          </div>
+          <p>WhatsApp-қа жазыңыз немесе форманы толтырыңыз — 5 минут ішінде жауап береміз.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>Тікелей байланыс</h3>
+            <p>Сұрағыңыз болса, баға білгіңіз келсе немесе дайын идеяңыз болса — жазыңыз.</p>
+
+                       <a class="contact-line" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%A1%D0%B0%D0%B9%D1%82%20%D0%B6%D0%B0%D1%81%D0%B0%D1%82%D1%83%20%D0%B6%D0%B0%D0%B9%D0%BB%D1%8B%20%D0%B0%D0%B9%D1%82%D1%8B%D1%81%D0%B0%D0%BC%20%D0%B4%D0%B5%D0%BF%20%D0%B5%D0%B4%D1%96%D0%BC." target="_blank" rel="noopener">
+              <span class="ico">💬</span>
+              <span>
+                <small>WhatsApp</small>
+                <strong>+7 705 460 47 44</strong>
+              </span>
+            </a>
+
+            <a class="contact-line" href="tel:+77054604744">
+              <span class="ico" style="background: rgba(110,231,255,.14); border-color: rgba(110,231,255,.25);">📞</span>
+              <span>
+                <small>Телефон</small>
+                <strong>+7 705 460 47 44</strong>
+              </span>
+            </a>
+
+            <div class="contact-line">
+              <span class="ico" style="background: rgba(167,139,250,.14); border-color: rgba(167,139,250,.25);">⏰</span>
+              <span>
+                <small>Жұмыс уақыты</small>
+                <strong>Күн сайын, 09:00 – 22:00</strong>
+              </span>
+            </div>
+
+            <div class="contact-line">
+              <span class="ico" style="background: rgba(182,255,107,.14); border-color: rgba(182,255,107,.25);">📍</span>
+              <span>
+                <small>Орналасу</small>
+                <strong>Қазақстан (онлайн)</strong>
+              </span>
+            </div>
+          </div>
+
+          <form class="form-card reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Атыңыз *</label>
+                <input type="text" id="name" name="name" placeholder="Мысалы: Айдос" required />
+              </div>
+              <div class="field">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 7XX XXX XX XX" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="type">Сайт түрі</label>
+              <select id="type" name="type">
+                <option value="Landing Page (15 000 ₸-ден)">Landing Page (15 000 ₸-ден)</option>
+                <option value="Корпоративтік сайт (35 000 ₸-ден)">Корпоративтік сайт (35 000 ₸-ден)</option>
+                <option value="Интернет-дүкен (75 000 ₸-ден)">Интернет-дүкен (75 000 ₸-ден)</option>
+                <option value="Басқа / күрделі жоба">Басқа / күрделі жоба</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Хабарлама</label>
+              <textarea id="message" name="message" placeholder="Жобаңыз туралы қысқаша жазыңыз..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-wa">
+              WhatsApp арқылы жіберу
+            </button>
+
+            <p class="form-note">
+              Батырманы басқанда WhatsApp ашылады, хабарлама дайын түрде жіберіледі.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        © <span id="year"></span> WebSale KZ — Сайт әзірлеу және сату.
+      </div>
+
+      <div class="footer-links">
+        <a href="#services">Қызметтер</a>
+        <a href="#pricing">Бағалар</a>
+        <a href="#domain">Домен</a>
+        <a href="#works">Жұмыстар</a>
+        <a href="#contact">Байланыс</a>
+        <a href="https://wa.me/77054604744" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="wa-float" href="https://wa.me/77054604744?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20%D0%A1%D0%B0%D0%B9%D1%82%20%D0%B6%D0%B0%D1%81%D0%B0%D1%82%D1%83%20%D0%B6%D0%B0%D0%B9%D0%BB%D1%8B%20%D0%B0%D0%B9%D1%82%D1%8B%D1%81%D0%B0%D0%BC%20%D0%B4%D0%B5%D0%BF%20%D0%B5%D0%B4%D1%96%D0%BC." target="_blank" rel="noopener" aria-label="WhatsApp арқылы жазу">
+    WA
+  </a>
+
+  <script>
+    // Reveal on scroll
+    document.documentElement.classList.add('js');
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => io.observe(el));
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      menuBtn.textContent = nav.classList.contains('open') ? '✕' : '☰';
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form -> WhatsApp
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const type = form.type.value;
+      const message = form.message.value.trim();
+
+      if (!name || !phone) {
+        alert('Атыңыз бен телефон нөміріңізді толтырыңыз.');
+        return;
+      }
+
+      const text =
+        `Сәлем! Сайт жасатқым келеді.%0A%0A` +
+        `👤 Атым: ${encodeURIComponent(name)}%0A` +
+        `📞 Телефон: ${encodeURIComponent(phone)}%0A` +
+        `🌐 Сайт түрі: ${encodeURIComponent(type)}%0A` +
+        (message ? `💬 Хабарлама: ${encodeURIComponent(message)}` : '');
+
+      const url = `https://wa.me/77054604744?text=${text}`;
+      window.open(url, '_blank');
+    });
+
+    // Smooth scroll fallback for older browsers
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body></
+html>
